@@ -199,7 +199,10 @@ function frontend_preprocess_paragraph__reviews(array &$variables): void {
     if (!$review->access('view')) {
       continue;
     }
-    $text = html_entity_decode(strip_tags((string) $review->get('field_review_text')->value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    // Space before line breaks and block tags, otherwise strip_tags() glues
+    // "<p>Title</p><p>Text" together to "TitleText".
+    $html = preg_replace('#<(br|/?(?:p|div|h[1-6]|li|ul|ol|blockquote|tr|td|th))\b#i', ' <$1', (string) $review->get('field_review_text')->value);
+    $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $data = [
       '@context' => 'https://schema.org',
       '@type' => 'Review',
