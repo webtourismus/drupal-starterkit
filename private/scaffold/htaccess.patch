@@ -8,7 +8,7 @@
  # Protect files and directories from prying eyes.
  <FilesMatch "\.(engine|inc|install|make|module|profile|po|sh|.*sql|theme|twig|tpl(\.php)?|xtmpl|yml)(~|\.sw[op]|\.bak|\.orig|\.save)?$|^(\.(?!well-known).*|Entries.*|Repository|Root|Tag|Template|composer\.(json|lock)|web\.config|yarn\.lock|package(-lock)?\.json)$|^#.*#$|\.php(~|\.sw[op]|\.bak|\.orig|\.save)$">
    <IfModule mod_authz_core.c>
-@@ -25,6 +24,10 @@ AddEncoding gzip svgz
+@@ -25,6 +24,22 @@
  # Add correct encoding for webp.
  AddType image/webp .webp
  
@@ -16,10 +16,22 @@
 +# such as /llms.txt from schema_org_llms set their own Content-Type.
 +AddCharset utf-8 .txt
 +
++# Basic auth on the dev1 server, so Google cannot index dev sites. The
++# password file lives on the server, outside the project. Let's Encrypt
++# challenges stay open. "AuthMerging And" keeps the "Require all denied" for
++# protected files above.
++<If "%{HTTP_HOST} =~ /\.dev1\.webtourismus\.at$/ && %{REQUEST_URI} !~ m#^/\.well-known/#">
++  AuthType Basic
++  AuthName "webtourismus staging"
++  AuthUserFile /usr/www/users/wtdev1/.htpasswd-staging
++  AuthMerging And
++  Require valid-user
++</If>
++
  # PHP settings that cannot be changed at runtime can be set here. See
  # sites/default/default.settings.php and
  # Drupal\Core\DrupalKernel::bootEnvironment() for settings that can be
-@@ -66,6 +69,19 @@ AddType image/webp .webp
+@@ -66,6 +81,19 @@
  <IfModule mod_rewrite.c>
    RewriteEngine on
  
@@ -39,7 +51,7 @@
    # Set "protossl" to "s" if we were accessed via https://.  This is used later
    # if you enable "www." stripping or enforcement, in order to ensure that
    # you don't bounce between http and https.
-@@ -99,9 +115,11 @@ AddType image/webp .webp
+@@ -99,9 +127,11 @@
    # To redirect all users to access the site WITH the 'www.' prefix,
    # (http://example.com/foo will be redirected to http://www.example.com/foo)
    # uncomment the following:
@@ -54,7 +66,7 @@
    #
    # To redirect all users to access the site WITHOUT the 'www.' prefix,
    # (http://www.example.com/foo will be redirected to http://example.com/foo)
-@@ -205,4 +223,6 @@ AddType image/webp .webp
+@@ -205,4 +235,6 @@
    Header always set X-Content-Type-Options nosniff
    # Disable Proxy header, since it's an attack vector.
    RequestHeader unset Proxy
