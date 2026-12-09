@@ -8,13 +8,21 @@
  # Protect files and directories from prying eyes.
  <FilesMatch "\.(engine|inc|install|make|module|profile|po|sh|.*sql|theme|twig|tpl(\.php)?|xtmpl|yml)(~|\.sw[op]|\.bak|\.orig|\.save)?$|^(\.(?!well-known).*|Entries.*|Repository|Root|Tag|Template|composer\.(json|lock)|web\.config|yarn\.lock|package(-lock)?\.json)$|^#.*#$|\.php(~|\.sw[op]|\.bak|\.orig|\.save)$">
    <IfModule mod_authz_core.c>
-@@ -25,6 +24,22 @@
+@@ -25,6 +24,30 @@
  # Add correct encoding for webp.
  AddType image/webp .webp
  
 +# Serve static .txt files (robots.txt, legacy llms.txt) as UTF-8. Drupal routes
 +# such as /llms.txt from schema_org_llms set their own Content-Type.
 +AddCharset utf-8 .txt
++
++# Block the installer (core/install.php) once the site is installed, see
++# SA-CORE-2026-017/-019 and
++# https://www.drupal.org/docs/administering-a-drupal-site/security-in-drupal/securing-the-installer-installphp
++# New sites are installed with drush (robo kickoff), update.php stays reachable.
++<Files "install.php">
++  Require all denied
++</Files>
 +
 +# Basic auth on the dev1 server, so Google cannot index dev sites. The
 +# password file lives on the server, outside the project. Let's Encrypt
@@ -31,7 +39,7 @@
  # PHP settings that cannot be changed at runtime can be set here. See
  # sites/default/default.settings.php and
  # Drupal\Core\DrupalKernel::bootEnvironment() for settings that can be
-@@ -66,6 +81,19 @@
+@@ -66,6 +89,19 @@
  <IfModule mod_rewrite.c>
    RewriteEngine on
  
@@ -51,7 +59,7 @@
    # Set "protossl" to "s" if we were accessed via https://.  This is used later
    # if you enable "www." stripping or enforcement, in order to ensure that
    # you don't bounce between http and https.
-@@ -99,9 +127,11 @@
+@@ -99,9 +135,11 @@
    # To redirect all users to access the site WITH the 'www.' prefix,
    # (http://example.com/foo will be redirected to http://www.example.com/foo)
    # uncomment the following:
@@ -66,7 +74,7 @@
    #
    # To redirect all users to access the site WITHOUT the 'www.' prefix,
    # (http://www.example.com/foo will be redirected to http://example.com/foo)
-@@ -205,4 +235,6 @@
+@@ -205,4 +243,6 @@
    Header always set X-Content-Type-Options nosniff
    # Disable Proxy header, since it's an attack vector.
    RequestHeader unset Proxy
