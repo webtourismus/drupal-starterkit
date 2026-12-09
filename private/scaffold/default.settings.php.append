@@ -61,9 +61,13 @@ if ((int) ini_get('zend.assertions') !== -1) {
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
 /**
- * Disable permission hardening to avoid deployment problems
+ * Disable permission hardening outside of prod.
+ *
+ * On prod Drupal makes the site directory and settings.php read-only, the
+ * "robo pull" deployment makes them writable while it runs. Uploads to the
+ * "files" directory are not affected.
  */
-$settings['skip_permissions_hardening'] = TRUE;
+$settings['skip_permissions_hardening'] = ($_ENV['ENV'] !== 'prod');
 
 /**
  * Move config sync outside of web-directory
