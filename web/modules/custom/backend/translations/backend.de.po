@@ -124,8 +124,6 @@ msgstr "Freiraum innen und außen verteilen (mehr innen)"
 msgid "distribute free space around and in between (evenly)"
 msgstr "Freiraum innen und außen verteilen (gleichmäßig)"
 
-msgid "Horizontal alignment of columns"
-msgstr "Horizontale Ausrichtung der Spalten"
 
 msgid "top"
 msgstr "oben"
@@ -301,8 +299,6 @@ msgstr "keine Animation"
 msgid "tablet portrait"
 msgstr "Tablet Hochformat"
 
-msgid "tablet portrait"
-msgstr "Tablet Hochformat"
 
 msgid "tablet landscape"
 msgstr "Tablet Querformat"
@@ -333,3 +329,54 @@ msgstr "Buchen mit Bestpreis-Garantie"
 
 msgid "Check availability"
 msgstr "Verfügbarkeit prüfen"
+
+msgid "Animation"
+msgstr "Animation"
+
+msgid "Fade in"
+msgstr "Einblenden"
+
+msgid "Fade in & up"
+msgstr "Einblenden & nach oben"
+
+msgid "Fade in & slightly up"
+msgstr "Einblenden & leicht nach oben"
+
+msgid "Fade in & left"
+msgstr "Einblenden & nach links"
+
+msgid "Fade in & right"
+msgstr "Einblenden & nach rechts"
+
+msgid "Fade in & down"
+msgstr "Einblenden & nach unten"
+
+msgid "Zoom & Fade in"
+msgstr "Heranzoomen & einblenden"
+
+msgid "Zoom out & Fade in"
+msgstr "Herauszoomen & einblenden"
+
+msgid "Reveal from left to right"
+msgstr "Aufdecken von links nach rechts"
+
+msgid "Reveal from bottom to top"
+msgstr "Aufdecken von unten nach oben"
+
+msgid "One after another (columns of a layout, or blocks of a column)"
+msgstr "Nacheinander (Spalten eines Layouts oder Blöcke einer Spalte)"
+
+msgid "First from left, last from right (columns of a layout, or blocks of a column)"
+msgstr "Erstes von links, letztes von rechts (Spalten eines Layouts oder Blöcke einer Spalte)"
+
+msgid "Background image effect while scrolling"
+msgstr "Effekt des Hintergrundbilds beim Scrollen"
+
+msgid "Parallax (image moves slower than the content)"
+msgstr "Parallax (Bild bewegt sich langsamer als der Inhalt)"
+
+msgid "Slow zoom out"
+msgstr "Langsam herauszoomen"
+
+msgid "no effect"
+msgstr "kein Effekt"

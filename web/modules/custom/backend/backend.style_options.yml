@@ -126,6 +126,26 @@ options:
           - ":input[name='layout_paragraphs[config][layout][colorschema][html_attribute]']":
               value: cs-lightimg
     weight: -990
+  background_effect:
+    plugin: html_attribute
+    label: "Background image effect while scrolling"
+    attribute_name: "data-bg-effect"
+    twig_attribute_object: "#bg_wrapper_attributes"
+    input_type: select
+    options:
+      "parallax": Parallax (image moves slower than the content)
+      "zoom": Slow zoom out
+    form_api:
+      "#required": FALSE
+      "#empty_value": ""
+      "#empty_option": "no effect"
+      "#states":
+        visible:
+          - ":input[name='layout_paragraphs[config][layout][colorschema][html_attribute]']":
+              value: cs-darkimg
+          - ":input[name='layout_paragraphs[config][layout][colorschema][html_attribute]']":
+              value: cs-lightimg
+    weight: -985
   layout_width_predefined_options:
     plugin: html_attribute
     label: "Max. width of of this section"
@@ -330,10 +350,16 @@ options:
     options:
       "fade": Fade in
       "fade-up": Fade in & up
+      "fade-up-soft": Fade in & slightly up
       "fade-left": Fade in & left
       "fade-right": Fade in & right
       "fade-down": Fade in & down
       "zoom-in": Zoom & Fade in
+      "zoom-out": Zoom out & Fade in
+      "reveal-right": Reveal from left to right
+      "reveal-up": Reveal from bottom to top
+      "children-stagger": One after another (columns of a layout, or blocks of a column)
+      "children-sideward": First from left, last from right (columns of a layout, or blocks of a column)
     form_api:
       "#required": FALSE
       "#empty_value": ""
@@ -626,6 +652,9 @@ contexts:
         background_media:
           layout: true
           regions: false
+        background_effect:
+          layout: true
+          regions: false
         layout_width_predefined_options:
           layout: true
           regions: false
@@ -645,7 +674,7 @@ contexts:
           layout: true
           regions: false
         animation:
-          layout: false
+          layout: true
           regions: true
         html_id:
           layout: false
