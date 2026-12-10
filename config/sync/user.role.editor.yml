@@ -93,6 +93,7 @@ permissions:
   - 'create terms in page'
   - 'create url aliases'
   - 'delete all revisions'
+  - 'delete any file'
   - 'delete any media'
   - 'delete any webform submission'
   - 'delete content translations'
