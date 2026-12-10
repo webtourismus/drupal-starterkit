@@ -13,6 +13,13 @@ const colors = require('tailwindcss/colors');
 const plugin = require('tailwindcss/plugin');
 
 module.exports = {
+  /**
+   * Only apply "hover:" styles on devices with a real hover (mouse), so a tap
+   * on touch devices does not leave elements stuck in their hover state.
+   */
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     /**
      * These responsive prefixes are used by various style options.
@@ -210,7 +217,8 @@ module.exports = {
 
         addVariant('overlay-close', ['[data-mainnav-overlay=false] &']);
 
-        addVariant('hocus', ['&:hover', '&:focus']);
+        /* Same hover condition as "future.hoverOnlyWhenSupported" above. */
+        addVariant('hocus', ['@media (hover: hover) and (pointer: fine) { &:hover }', '&:focus']);
 
         addVariant('children', ['& > *']);
 
