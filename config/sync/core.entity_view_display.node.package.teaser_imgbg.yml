@@ -29,6 +29,7 @@ dependencies:
     - link
     - options
     - text
+    - text_with_summary
     - user
 id: node.package.teaser_imgbg
 targetEntityType: node

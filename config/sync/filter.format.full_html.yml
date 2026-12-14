@@ -75,7 +75,7 @@ filters:
     status: true
     weight: -50
     settings:
-      allowed_html: '<br class id data-*> <p class id data-*> <h1 class id data-*> <h2 class id data-*> <h3 class id data-*> <h4 class id data-*> <h5 class id data-*> <h6 class id data-*> <span class id data-*> <a class id data-* target rel href> <table class id data-*> <div class id data-*> <ul class id data-*> <ol class id data-* reversed start> <li class id data-*> <strong class id data-*> <em class id data-*> <u class id data-*> <thead class id data-*> <tbody class id data-*> <tr class id data-*> <th class id data-* rowspan colspan> <td class id data-* rowspan colspan> <drupal-media data-entity-type data-entity-uuid alt class id data-view-mode data-align> <blockquote> <hr> <tfoot> <caption>'
+      allowed_html: '<a class id data-* target rel href> <blockquote> <br class id data-*> <caption> <div class id data-*> <drupal-media data-entity-type data-entity-uuid alt class id data-view-mode data-align> <em class id data-*> <h1 class id data-*> <h2 class id data-*> <h3 class id data-*> <h4 class id data-*> <h5 class id data-*> <h6 class id data-*> <hr> <li class id data-*> <ol class id data-* reversed start> <p class id data-*> <span class id data-*> <strong class id data-*> <table class id data-*> <tbody class id data-*> <td class id data-* rowspan colspan> <tfoot> <th class id data-* rowspan colspan> <thead class id data-*> <tr class id data-*> <u class id data-*> <ul class id data-*>'
       filter_html_help: false
       filter_html_nofollow: false
   filter_html_escape:

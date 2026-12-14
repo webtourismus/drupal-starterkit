@@ -68,7 +68,7 @@ filters:
     status: true
     weight: -50
     settings:
-      allowed_html: '<br class id data-*> <p class id data-*> <h1 class id data-*> <span class id data-*> <a class id data-* target rel href> <div class id data-*> <ul class id data-*> <ol reversed start class id data-*> <li class id data-*> <strong class id data-*> <em class id data-*> <u class id data-*> <hr class id data-*> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-align>'
+      allowed_html: '<a class id data-* target rel href> <br class id data-*> <div class id data-*> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-align> <em class id data-*> <h1 class id data-*> <hr class id data-*> <li class id data-*> <ol reversed start class id data-*> <p class id data-*> <span class id data-*> <strong class id data-*> <u class id data-*> <ul class id data-*>'
       filter_html_help: true
       filter_html_nofollow: false
   filter_html_escape:
@@ -115,6 +115,7 @@ filters:
     weight: -49
     settings:
       title: true
+      media_substitution: metadata
   media_embed:
     id: media_embed
     provider: media
@@ -153,4 +154,4 @@ filters:
     status: true
     weight: -46
     settings:
-      replace_empty: '1'
+      replace_empty: true

@@ -9,7 +9,7 @@ dependencies:
     - paragraphs.paragraphs_type.accordion
   module:
     - allowed_formats
-    - text
+    - text_with_summary
 id: paragraph.accordion.default
 targetEntityType: paragraph
 bundle: accordion

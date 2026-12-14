@@ -23,6 +23,9 @@
           "3348475 - Integration with Geolocation field module": "./private/patches/cookies_3348475_mr89_for_d11.patch",
           "3535527 - Fixed cookies": "./private/patches/cookies_3535527_fix-submitConfigurationForm-void.patch"
         },
+        "drupal/core": {
+          "2546212 - Make field formatter settings translatable": "Replaced by core_2546212_patch336_without_tests.patch (patch336 no longer applies to the tests of Drupal 11.5)"
+        },
         "drupal/gin": {
           "3281984 - Secondary Toolbar breadcrumb shows edit label all node routes": "Fixed in v3.0.0-rc16",
           "3281343 - Use Gin's edit form for media enities": "Replaced by hook_gin_content_form_routes() in webtourismus/gin_custom 1.2.6"

@@ -26,6 +26,7 @@ dependencies:
     - paragraphs
     - path
     - text
+    - text_with_summary
     - view_mode_switch
     - weight
 third_party_settings:

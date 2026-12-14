@@ -13,3 +13,4 @@ cloneable_entities:
   - key_config_override
   - key
   - cookie_consent_service
+  - design_token

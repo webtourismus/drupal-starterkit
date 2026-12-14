@@ -11,7 +11,7 @@ dependencies:
     - ebr_popup
     - linkit_attributes
     - media_library
-    - text
+    - text_with_summary
 id: block_content.text_with_image.default
 targetEntityType: block_content
 bundle: text_with_image
