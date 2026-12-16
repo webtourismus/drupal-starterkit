@@ -82,6 +82,7 @@ display:
         type: mini
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 100
           total_pages: null
           id: 0
@@ -96,7 +97,6 @@ display:
             items_per_page_options_all_label: '- Alle -'
             offset: false
             offset_label: Versatz
-          pagination_heading_level: h4
       exposed_form:
         type: basic
         options:
@@ -142,18 +142,19 @@ display:
           group: 1
           expose:
             operator: ''
-        default_langcode:
-          id: default_langcode
+        langcode:
+          id: langcode
           table: node_field_data
-          field: default_langcode
+          field: langcode
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: node
-          entity_field: default_langcode
-          plugin_id: boolean
-          operator: '='
-          value: '1'
+          entity_field: langcode
+          plugin_id: language
+          operator: in
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
           group: 1
           exposed: false
           expose:
@@ -170,6 +171,7 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
+            reduce: false
           is_grouped: false
           group_info:
             label: ''
@@ -200,11 +202,12 @@ display:
       relationships: {  }
       header: {  }
       footer: {  }
-      rendering_language: '***LANGUAGE_language_interface***'
+      rendering_language: '***LANGUAGE_entity_translation***'
       display_extenders: {  }
     cache_metadata:
       max-age: -1
       contexts:
+        - 'languages:language_content'
         - 'languages:language_interface'
         - url.query_args
         - 'user.node_grants:view'
@@ -221,6 +224,7 @@ display:
         type: mini
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 10
           total_pages: null
           id: 0
@@ -235,7 +239,6 @@ display:
             items_per_page_options_all_label: '- Alle -'
             offset: false
             offset_label: Versatz
-          pagination_heading_level: h4
       sorts:
         field_weight_value:
           id: field_weight_value
@@ -368,18 +371,19 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        default_langcode:
-          id: default_langcode
+        langcode:
+          id: langcode
           table: node_field_data
-          field: default_langcode
+          field: langcode
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: node
-          entity_field: default_langcode
-          plugin_id: boolean
-          operator: '='
-          value: '1'
+          entity_field: langcode
+          plugin_id: language
+          operator: in
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
           group: 1
           exposed: false
           expose:
@@ -396,6 +400,7 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
+            reduce: false
           is_grouped: false
           group_info:
             label: ''
@@ -430,11 +435,12 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      rendering_language: '***LANGUAGE_language_interface***'
+      rendering_language: '***LANGUAGE_entity_translation***'
       display_extenders: {  }
     cache_metadata:
       max-age: -1
       contexts:
+        - 'languages:language_content'
         - 'languages:language_interface'
         - url
         - url.query_args
@@ -452,6 +458,7 @@ display:
         type: mini
         options:
           offset: 0
+          pagination_heading_level: h4
           items_per_page: 10
           total_pages: null
           id: 0
@@ -466,7 +473,6 @@ display:
             items_per_page_options_all_label: '- Alle -'
             offset: false
             offset_label: Versatz
-          pagination_heading_level: h4
       sorts:
         field_weight_value:
           id: field_weight_value
@@ -552,18 +558,19 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        default_langcode:
-          id: default_langcode
+        langcode:
+          id: langcode
           table: node_field_data
-          field: default_langcode
+          field: langcode
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: node
-          entity_field: default_langcode
-          plugin_id: boolean
-          operator: '='
-          value: '1'
+          entity_field: langcode
+          plugin_id: language
+          operator: in
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
           group: 1
           exposed: false
           expose:
@@ -580,6 +587,7 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
+            reduce: false
           is_grouped: false
           group_info:
             label: ''
@@ -660,13 +668,14 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      rendering_language: '***LANGUAGE_language_interface***'
+      rendering_language: '***LANGUAGE_entity_translation***'
       display_extenders: {  }
       allow:
         items_per_page: false
     cache_metadata:
       max-age: -1
       contexts:
+        - 'languages:language_content'
         - 'languages:language_interface'
         - url.query_args
         - 'user.node_grants:view'
@@ -767,18 +776,19 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        default_langcode:
-          id: default_langcode
+        langcode:
+          id: langcode
           table: node_field_data
-          field: default_langcode
+          field: langcode
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: node
-          entity_field: default_langcode
-          plugin_id: boolean
-          operator: '='
-          value: '1'
+          entity_field: langcode
+          plugin_id: language
+          operator: in
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
           group: 1
           exposed: false
           expose:
@@ -795,6 +805,7 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
+            reduce: false
           is_grouped: false
           group_info:
             label: ''
@@ -829,13 +840,14 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      rendering_language: '***LANGUAGE_language_interface***'
+      rendering_language: '***LANGUAGE_entity_translation***'
       display_extenders: {  }
       allow:
         items_per_page: false
     cache_metadata:
       max-age: -1
       contexts:
+        - 'languages:language_content'
         - 'languages:language_interface'
         - 'user.node_grants:view'
         - user.permissions
@@ -936,18 +948,19 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        default_langcode:
-          id: default_langcode
+        langcode:
+          id: langcode
           table: node_field_data
-          field: default_langcode
+          field: langcode
           relationship: none
           group_type: group
           admin_label: ''
           entity_type: node
-          entity_field: default_langcode
-          plugin_id: boolean
-          operator: '='
-          value: '1'
+          entity_field: langcode
+          plugin_id: language
+          operator: in
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
           group: 1
           exposed: false
           expose:
@@ -964,6 +977,7 @@ display:
             multiple: false
             remember_roles:
               authenticated: authenticated
+            reduce: false
           is_grouped: false
           group_info:
             label: ''
@@ -998,11 +1012,12 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      rendering_language: '***LANGUAGE_language_interface***'
+      rendering_language: '***LANGUAGE_entity_translation***'
       display_extenders: {  }
     cache_metadata:
       max-age: -1
       contexts:
+        - 'languages:language_content'
         - 'languages:language_interface'
         - 'user.node_grants:view'
         - user.permissions
