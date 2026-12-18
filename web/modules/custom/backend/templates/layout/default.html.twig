@@ -18,7 +18,10 @@
  * @ingroup themeable
  */
 #}
-{% set dummy_ensure_cache_processing = content|render %}
+{# Bubbles the cache metadata and attachments of the layout itself. The regions
+   are left out, they are rendered below and would otherwise be built twice
+   (e.g. a webform in a layout would be built and validated twice). #}
+{% set dummy_ensure_cache_processing = content|without(content|children|keys)|render %}
 {% set width_wrapper_attributes = width_wrapper_attributes.addClass('overflow-hidden', 'overflow-clip', 'flow-root', 'mx-auto') %}
 {% set bg_wrapper_attributes = bg_wrapper_attributes.addClass('relative') %}
 

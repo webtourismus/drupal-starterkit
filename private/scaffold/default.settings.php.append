@@ -113,6 +113,16 @@ if (file_exists("{$app_root}/{$site_path}/settings.{$_ENV['ENV']}.php")) {
 }
 
 /**
+ * Disable the browser's HTML5 form validation (default in Drupal 12).
+ *
+ * Forms are validated on the server only, errors are shown inline at the
+ * fields (module inline_form_errors). Browser validation bubbles are not
+ * accessible and look different in every browser.
+ * @see https://www.drupal.org/node/3537128
+ */
+$settings['enable_html5_validation'] = FALSE;
+
+/**
  * include local overrides
  */
 if (file_exists("{$app_root}/{$site_path}/services.local.yml")) {

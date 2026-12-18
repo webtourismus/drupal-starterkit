@@ -184,4 +184,21 @@
   form :where(.description) {
     @apply text-foreground text-[12px] pt-[4px];
   }
+
+  /* Server-side validation errors, shown inline by the inline_form_errors module.
+     Same colors as error messages, so they are readable on every color scheme. */
+  :where(.form-item--error) {
+    select,
+    textarea,
+    input:where(:not([type=radio], [type=checkbox])),
+    .chosen-container-multi .chosen-choices,
+    .chosen-container-single .chosen-single {
+      --input-border-width: 2px;
+      --input-border-color: #d93025;
+    }
+  }
+
+  :where(.form-item--error-message) {
+    @apply inline-block mt-[4px] rounded px-2 py-1 text-[12px] font-weight-thick bg-[#f39b9d] text-[#583333];
+  }
 }
