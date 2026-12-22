@@ -3,6 +3,10 @@
   {% if block_content.isPublished %}
     {{ parent() }}
   {% else %}
-    {% set dummy_force_cache_bubbling = content|render %}
+    {# Unpublished: renders nothing, but bubbles the cache metadata (e.g. the
+       block_content tag), so publishing the block invalidates the page. Only the
+       metadata, not the content: building the content just to throw it away cost
+       time, and the render cache keys are left out on purpose. #}
+    {% set dummy_force_cache_bubbling = {'#cache': {'tags': content['#cache'].tags|default([]), 'contexts': content['#cache'].contexts|default([]), 'max-age': content['#cache']['max-age']|default(-1)}}|render %}
   {% endif %}
 {% endblock wrapper %}

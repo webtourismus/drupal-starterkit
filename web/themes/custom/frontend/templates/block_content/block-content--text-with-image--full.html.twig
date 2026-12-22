@@ -1,4 +1,7 @@
-{% set dummy_trigger_cache = content|render %}
+{# Bubbles the cache metadata of the fields that are not printed (e.g. field_link
+   is only used for its URL). body and field_image are printed below and would
+   otherwise be built twice. #}
+{% set dummy_trigger_cache = content|without('body', 'field_image')|render %}
 
 {{ content.body }}
 

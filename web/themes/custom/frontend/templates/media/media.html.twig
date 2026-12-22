@@ -11,7 +11,10 @@
 
 {% if has_ckeditor_alignment %}
 
-  {% set dummy_ensure_cache_processing = content|render %}
+  {# Bubbles the cache metadata and attachments of the media itself. The fields
+     are left out, they are rendered one by one below and would otherwise be
+     built twice. #}
+  {% set dummy_ensure_cache_processing = content|without(content|children|keys)|render %}
   {% if attributes.hasClass('align-center') %}
     {% set attributes = attributes.addClass('children:mx-auto') %}
   {% elseif attributes.hasClass('align-right') %}
