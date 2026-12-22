@@ -127,7 +127,8 @@
       "file-mapping": {
         "[web-root]/sites/default/default.settings.php": {
           "append": "./private/scaffold/default.settings.php.append"
-        }
+        },
+        "[web-root]/robots.txt": false
       }
     },
     "installer-paths": {
