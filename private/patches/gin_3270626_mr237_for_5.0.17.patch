@@ -1,5 +1,5 @@
 diff --git a/src/GinContentFormHelper.php b/src/GinContentFormHelper.php
-index 9c3116e..b2a9e38 100644
+index a4be583e..19de740e 100644
 --- a/src/GinContentFormHelper.php
 +++ b/src/GinContentFormHelper.php
 @@ -5,6 +5,7 @@ namespace Drupal\gin;
@@ -7,10 +7,10 @@ index 9c3116e..b2a9e38 100644
  use Drupal\Core\DependencyInjection\ClassResolverInterface;
  use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 +use Drupal\Core\Entity\ContentEntityFormInterface;
+ use Drupal\Core\Entity\EntityFormInterface;
  use Drupal\Core\Extension\ModuleHandlerInterface;
  use Drupal\Core\Form\FormStateInterface;
- use Drupal\Core\Render\Element;
-@@ -12,6 +13,7 @@ use Drupal\Core\Routing\RouteMatchInterface;
+@@ -13,6 +14,7 @@ use Drupal\Core\Routing\RouteMatchInterface;
  use Drupal\Core\Session\AccountInterface;
  use Drupal\Core\StringTranslation\StringTranslationTrait;
  use Drupal\Core\Theme\ThemeManagerInterface;
@@ -18,7 +18,7 @@ index 9c3116e..b2a9e38 100644
  use Symfony\Component\DependencyInjection\ContainerInterface;
  use Symfony\Component\HttpFoundation\RequestStack;
  
-@@ -171,6 +173,8 @@ class GinContentFormHelper implements ContainerInjectionInterface {
+@@ -180,6 +182,8 @@ class GinContentFormHelper implements ContainerInjectionInterface {
        return;
      }
  
@@ -27,7 +27,7 @@ index 9c3116e..b2a9e38 100644
      // Provide a default meta form element if not already provided.
      // @see NodeForm::form()
      $form['advanced']['#attributes']['class'][] = 'entity-meta';
-@@ -230,6 +234,42 @@ class GinContentFormHelper implements ContainerInjectionInterface {
+@@ -239,6 +243,42 @@ class GinContentFormHelper implements ContainerInjectionInterface {
        ];
      }
  
@@ -70,7 +70,7 @@ index 9c3116e..b2a9e38 100644
      // Specify necessary node form theme and library.
      // @see claro_form_node_form_alter
      $form['#theme'] = ['node_edit_form'];
-@@ -418,6 +458,10 @@ class GinContentFormHelper implements ContainerInjectionInterface {
+@@ -482,6 +522,10 @@ class GinContentFormHelper implements ContainerInjectionInterface {
        'entity.media.edit_form',
        'entity.node.content_translation_add',
        'entity.node.content_translation_edit',
