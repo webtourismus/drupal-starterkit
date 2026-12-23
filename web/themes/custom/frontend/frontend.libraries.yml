@@ -1,3 +1,7 @@
 base:
   js:
     'js/frontend.js': {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once
